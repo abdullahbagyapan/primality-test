@@ -1,0 +1,28 @@
+
+
+def miller_primality_test(n, a):
+    
+    # odd integer
+    if n % 2 == 0:
+        return False
+
+    d = n - 1
+    s = 0
+    
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+
+    x = pow(a, d, n)
+
+    if x == 1 or x == n-1:
+        return True
+
+    for _ in range(s-1):
+        x = pow(x, 2, n)
+        if x == n-1:
+            return True
+
+    return False
+
+print(miller_primality_test(561,2))
